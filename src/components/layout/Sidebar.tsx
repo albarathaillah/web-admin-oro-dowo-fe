@@ -1,5 +1,3 @@
-"use client";
-
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ArrowUpRight, Headset, PanelLeftClose, Store } from "lucide-react";
@@ -13,9 +11,9 @@ export function Sidebar({ onNavigate, peran = "pedagang", pesananBaru = 0 }: { o
   const pathname = usePathname();
   const items = peran === "superadmin" ? navItemsSuper : peran === "admin" ? navItemsAdmin : navItems;
   return (
-    <div className="flex h-full flex-col bg-forest-900 px-5 py-6 text-white">
+    <div className="flex h-full flex-col overflow-y-auto bg-forest-900 px-5 py-5 text-white">
       <div className="flex items-center gap-3">
-        <span className="grid size-11 place-items-center rounded-xl bg-forest-800 text-gold-500">
+        <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-forest-800 text-gold-500">
           <Store size={22} />
         </span>
         <div>
@@ -24,8 +22,8 @@ export function Sidebar({ onNavigate, peran = "pedagang", pesananBaru = 0 }: { o
         </div>
       </div>
 
-      <p className="mb-3 mt-10 text-[10px] font-semibold uppercase tracking-wider text-white/60">{peran === "superadmin" ? "Ruang super admin" : peran === "admin" ? "Ruang pengelola" : "Ruang pedagang"}</p>
-      <nav className="flex flex-col gap-2" aria-label="Menu utama">
+      <p className="mb-2 mt-6 text-[10px] font-semibold uppercase tracking-wider text-white/60">{peran === "superadmin" ? "Ruang super admin" : peran === "admin" ? "Ruang pengelola" : "Ruang pedagang"}</p>
+      <nav className="flex flex-col gap-1" aria-label="Menu utama">
         {items.map(({ href, label, icon: I, badge: badgeStatis }) => {
           // Angka menu Pesanan berasal dari jumlah pesanan Baru yang sebenarnya; disembunyikan bila nol
           const badge = href === "/pesanan" ? (pesananBaru > 0 ? pesananBaru : undefined) : badgeStatis;
@@ -36,7 +34,7 @@ export function Sidebar({ onNavigate, peran = "pedagang", pesananBaru = 0 }: { o
               href={href}
               onClick={onNavigate}
               aria-current={aktif ? "page" : undefined}
-              className={cx("flex items-center gap-3 rounded-lg border-l-[3px] px-3 py-3.5 text-sm transition", aktif ? "border-gold-500 bg-white/10 font-semibold" : "border-transparent text-white/70 hover:bg-white/5 hover:text-white")}
+              className={cx("flex items-center gap-3 rounded-lg border-l-[3px] px-3 py-2.5 text-sm transition", aktif ? "border-gold-500 bg-white/10 font-semibold" : "border-transparent text-white/70 hover:bg-white/5 hover:text-white")}
             >
               <I size={18} className="shrink-0" />
               <span className="flex-1">{label}</span>
@@ -50,18 +48,20 @@ export function Sidebar({ onNavigate, peran = "pedagang", pesananBaru = 0 }: { o
       {peran === "superadmin" ? (
         <div className="mt-auto" />
       ) : (
-        <div className="mt-auto rounded-xl border border-white/10 bg-white/5 p-4">
-          <Headset size={20} className="text-gold-500" />
-          <p className="mt-3 text-sm font-semibold">Butuh bantuan?</p>
-          <p className="mt-1 text-xs leading-relaxed text-white/60">Tim pasar siap membantu usaha Anda.</p>
-          <Link href="/bantuan" onClick={onNavigate} className="mt-3 inline-flex items-center gap-1 text-xs font-semibold text-gold-500 hover:underline">
-            Hubungi pengelola <ArrowUpRight size={12} />
-          </Link>
+        <div className="mt-auto pt-4">
+          <div className="rounded-xl border border-white/10 bg-white/5 p-3.5">
+            <Headset size={18} className="text-gold-500" />
+            <p className="mt-2 text-sm font-semibold">Butuh bantuan?</p>
+            <p className="mt-0.5 text-xs leading-relaxed text-white/60">Tim pasar siap membantu usaha Anda.</p>
+            <Link href="/bantuan" onClick={onNavigate} className="mt-2 inline-flex items-center gap-1 text-xs font-semibold text-gold-500 hover:underline">
+              Hubungi pengelola <ArrowUpRight size={12} />
+            </Link>
+          </div>
         </div>
       )}
 
       <LogoutButton keLogin={peran === "pedagang" ? undefined : STAFF_LOGIN_PATH} />
-      <div className="mt-5 flex items-center justify-between text-[11px] text-white/50">
+      <div className="mt-3 flex items-center justify-between text-[11px] text-white/50">
         <span>© 2026 Pasar Oro-Oro Dowo</span>
         <PanelLeftClose size={16} aria-hidden />
       </div>
