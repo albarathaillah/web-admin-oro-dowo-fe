@@ -29,9 +29,9 @@ export function LogoutButton({ keLogin = LOGIN_PATH }: { keLogin?: string }) {
       type="button"
       onClick={logout}
       disabled={sedangKeluar}
-      className="mt-4 flex w-full cursor-pointer items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium text-red-600 transition-colors hover:bg-red-50 hover:text-red-700 disabled:cursor-not-allowed disabled:opacity-50"
+      className="mt-3 flex w-full cursor-pointer items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium text-rose-300 transition-colors hover:bg-rose-500/15 hover:text-rose-200 disabled:cursor-not-allowed disabled:opacity-50"
     >
-      <LogOut size={18} />
+      <LogOut size={18} className="shrink-0" />
       {sedangKeluar ? "Keluar..." : "Keluar Akun"}
     </button>
   );
